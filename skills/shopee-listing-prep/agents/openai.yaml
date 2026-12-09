@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shopee 印尼上架资料准备"
+  short_description: "整理分店商品素材、编写印尼语文案并核验影刀批量上架清单"
+  default_prompt: "用 $shopee-listing-prep 准备下一批 Shopee 印尼商品资料，请先给我可复制的模板，或根据已有资料询问缺项。"

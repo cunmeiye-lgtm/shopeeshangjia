@@ -7,6 +7,10 @@
 | [`tiktok-listing-prep`](skills/tiktok-listing-prep/SKILL.md) | 按店铺整理 TikTok 单款和组合装素材、生成印尼语标题、准备或预检清单，以及配置新电脑和交接旧批次。 |
 | [`shopee-listing-prep`](skills/shopee-listing-prep/SKILL.md) | 按店铺整理 Shopee 单款和组合装素材，核查首图和 SKU 图，准备标题、详情及上架清单。 |
 
+## 本批自定义原价
+
+两个技能均可接受指定 SKU 价、按张数定价或首价加每张增量。未指定档位使用自动报价。TikTok 自定义价格先核算利润，低于目标时由用户决定是否保留。Shopee 暂无利润核算规则，全部指定价格时可直接制表。
+
 ## 安装技能
 
 ### 用 Codex 直接安装

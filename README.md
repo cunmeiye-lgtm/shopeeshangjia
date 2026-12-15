@@ -48,7 +48,7 @@ $tiktok-listing-prep 帮我离线预检 D:\上架批次\第01批，按店列出�
 **准备 Shopee 商品资料**
 
 ```text
-$shopee-listing-prep 根据附件里的款号、店铺、规格、售价和库存，整理 D:\商品素材 里的图片，把 listing.xlsx、商品素材和核查结果交付到 D:\上架批次\Shopee第01批。
+$shopee-listing-prep 根据附件里的款号、店铺、规格、尺寸编码和库存，整理 D:\商品素材 里的图片，把 listing.xlsx、商品素材和核查结果交付到 D:\上架批次\Shopee第01批。
 ```
 
 **给新电脑搭好 TikTok 运行环境**
@@ -61,7 +61,7 @@ $tiktok-listing-prep 从下载 Node.js 的 Windows MSI 开始，带我安装并�
 
 ### 整理素材与运行预检
 
-- 整理资料需要能访问商品图、公共图、批次目录和本批的店铺及价格信息。已有清单时可提供 `listing.xlsx` 和素材目录直接检查。
+- 整理资料需要能访问商品图、公共图、批次目录和本批的店铺及尺寸编码。TikTok 还需要本批活动优惠比例。两个技能分别通过 [TikTok 报价](skills/tiktok-listing-prep/references/pricing.md)和 [Shopee 报价](skills/shopee-listing-prep/references/pricing.md)取得上架原价。已有清单时可提供 `listing.xlsx` 和素材目录直接检查。
 - 运行离线预检需要**上架项目代码**和可导入 `openpyxl` 的 Python。这个仓库提供技能说明和参考文件，上架项目代码及影刀应用通过团队已有渠道取得。下列命令在上架项目根目录执行。TikTok 做纯本地预检时先填写标题列。
 
 ```powershell

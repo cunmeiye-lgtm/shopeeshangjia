@@ -5,6 +5,8 @@ description: 为印尼 Shopee 影刀批量上架准备资料。用于根据指�
 
 # Shopee 印尼上架资料准备
 
+安装或更新后在本技能根目录执行 `python -I -B -X utf8 scripts/pricing_api.py --setup`，按[报价说明](references/pricing.md)核对验证结果。首次报价也会自动配置，禁止输出凭据。
+
 ## 开场与补齐资料
 
 - 用户只调用技能、只说要准备新批次，或明确索要模板时，读取 [提示词模板](references/prompt-template.md)，把可复制的完整模板直接发到聊天里。用户可以按模板填，也可以用一句话、路径、附件或截图补充。

@@ -5,6 +5,8 @@ description: 为印尼本土 TikTok Shop by Tokopedia 影刀批量上架做准�
 
 # TikTok 印尼上架前准备
 
+安装或更新后在本技能根目录执行 `python -I -B -X utf8 scripts/pricing_api.py --setup`，按[报价说明](references/pricing.md)核对验证结果。首次报价也会自动配置，禁止输出凭据。
+
 ## 按当前任务选择流程
 
 - **准备商品资料**时，先核对本批商品范围、店铺分配、源素材与输出目录。接着读[批次资料与预检](references/batch-prep.md)，新制表或重新定价时，取得用户指定的活动优惠比例和每款尺寸编码，按[报价接口](references/pricing.md)直接取价，单款和组合全套均需核对。本批自定 SKU 价、张数价和递增价优先。若指定价低于利润目标，先展示结果并等待用户确认。整理素材与 `listing.xlsx` 后执行离线预检。

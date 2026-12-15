@@ -13,6 +13,20 @@
 
 ## 安装技能
 
+### 新电脑安装并验证报价
+
+在能访问公司 NAS 的 Windows 电脑上，使用 Python 3.11 以上版本。把下面一段发给 AI 即可。
+
+```text
+请将 https://github.com/cunmeiye-lgtm/shopeeshangjia.git 的 main 分支克隆到新的本地临时目录，在仓库根目录运行 python -I -B -X utf8 scripts/install_codex.py。检查退出码和每个技能的“报价凭据验证通过”提示。不要显示令牌，不要覆盖已有的本地改动。
+```
+
+安装器优先使用 `CODEX_HOME`，默认安装到 `%USERPROFILE%\.codex\skills`。新安装后自动检查报价。相同版本可重复验证，已有不同文件会停止，更新前先核对差异并备份。退出码 2 表示文件已安装但报价未就绪，恢复权限或网络后可重试。单独复制或使用标准安装器时，在每个技能根目录执行 `python -I -B -X utf8 scripts/pricing_api.py --setup`。跳过该步骤时首次报价也会自动配置。
+
+三个入口共用本机当前 Windows 用户的凭据。安装时会核对 NAS 提供的证书指纹，并用测试 SKU 做一次带身份验证的只读报价。不需要手动粘贴令牌。缓存令牌返回 401 时自动重新同步一次。显式配置的环境变量和服务主机文件不会被覆盖。
+
+管理员应限制凭据目录的写权限，并在 NAS 上启用 SMB 加密。更换服务器证书时同步更新 NAS 公开证书和各报价脚本的指纹。撤销 NAS 权限不能使原缓存立即失效，撤销已分发的访问权限须同步轮换服务端和 NAS 的令牌。不要将凭据写入仓库或对话。
+
 ### 用 Codex 直接安装
 
 在 Codex 对话里发送下面这段话。安装后开一个新对话。如果技能没有出现在选择列表里，重启 Codex。 [Codex 官方技能文档](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
@@ -21,6 +35,7 @@
 $skill-installer 从 GitHub 仓库 cunmeiye-lgtm/shopeeshangjia 的 main 分支安装下面两个技能。
 - skills/tiktok-listing-prep
 - skills/shopee-listing-prep
+安装后在这两个已安装技能的根目录分别运行 python -I -B -X utf8 scripts/pricing_api.py --setup，检查验证结果，不要输出令牌。
 ```
 
 ### 用 Git 拉取并手动安装
@@ -35,6 +50,10 @@ $skillsDir = Join-Path $env:USERPROFILE '.agents\skills'
 New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
 Copy-Item -LiteralPath '.\skills\tiktok-listing-prep' -Destination $skillsDir -Recurse
 Copy-Item -LiteralPath '.\skills\shopee-listing-prep' -Destination $skillsDir -Recurse
+foreach ($name in 'tiktok-listing-prep','shopee-listing-prep') {
+    python -I -B -X utf8 (Join-Path $skillsDir "$name\scripts\pricing_api.py") --setup
+    if ($LASTEXITCODE -ne 0) { throw "报价未就绪 $name" }
+}
 ```
 
 也可以下载 ZIP，解压后把 `skills` 里的两个技能文件夹复制到 `%USERPROFILE%\.agents\skills`。保留 `SKILL.md`、`references` 和技能目录中的其他文件。更新时，在已有的 `shopeeshangjia` 克隆目录运行 `git pull --ff-only`，再复制更新后的技能文件夹。 [下载仓库 ZIP](https://github.com/cunmeiye-lgtm/shopeeshangjia/archive/refs/heads/main.zip)

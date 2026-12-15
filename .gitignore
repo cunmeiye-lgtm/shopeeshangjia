@@ -8,5 +8,6 @@ htmlcov/
 .env.*
 *.key
 *.crt
+*.pem
 local/
 *.xlsx
